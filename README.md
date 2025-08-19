@@ -113,3 +113,95 @@ Planificación técnica de 6 meses:
 
 > 💡 **Nota**: Esta documentación establece el estándar para futuras referencias arquitectónicas y debe mantenerse actualizada con cambios significativos en el stack tecnológico.
 
+
+Para activar la revisión automática de tu PR con **bugbot** (o sistema de revisión automatizada), aquí están los pasos típicos según la plataforma:
+
+## 🤖 **GitHub (con bots de revisión)**
+
+### **Opción 1: Comentario en el PR**
+```markdown
+@bugbot review
+```
+o
+```markdown
+@coderabbit review
+```
+
+### **Opción 2: Labels**
+Agrega el label correspondiente:
+- `review-bot`
+- `auto-review` 
+- `bugbot`
+
+### **Opción 3: En la descripción del PR**
+Incluye en tu descripción del PR:
+```markdown
+/review
+```
+o
+```markdown
+@bugbot please review this PR
+```
+
+## 🔧 **Pasos Específicos**
+
+### **1. Verificar que el bot esté habilitado**
+```bash
+# En tu repositorio, verifica en Settings > Integrations
+# O en .github/workflows/ busca archivos de configuración del bot
+```
+
+### **2. Crear el PR con el mensaje que te proporcioné**
+```bash
+git add @documentation/structure.md
+git commit -m "feat: add enterprise architectural documentation"
+git push origin feature/enterprise-docs
+```
+
+### **3. En GitHub/GitLab, crear el PR con:**
+- **Título**: `📚 Feat: Agregar Documentación Arquitectónica Empresarial`
+- **Descripción**: El mensaje completo que te proporcioné anteriormente
+- **Labels**: `documentation`, `enterprise`, `review-bot`
+
+### **4. Activar la revisión automática**
+Una vez creado el PR, comenta:
+```markdown
+@bugbot review this PR for:
+- Architecture compliance
+- Documentation quality
+- Security considerations
+- Performance implications
+```
+
+## 📋 **Comandos Comunes de BugBot**
+
+```markdown
+@bugbot review              # Revisión completa
+@bugbot security           # Revisión de seguridad
+@bugbot performance        # Análisis de rendimiento
+@bugbot architecture       # Revisión arquitectónica
+@bugbot summarize          # Resumen de cambios
+```
+
+## 🎯 **Para tu caso específico**
+
+Dado que agregaste documentación empresarial, usa:
+
+```markdown
+@bugbot please review this PR focusing on:
+- Documentation completeness and accuracy
+- Enterprise-grade architectural specifications
+- Security and compliance considerations
+- Deployment and operational procedures
+
+This PR adds comprehensive enterprise documentation for Fortune 500 evaluation and deployment.
+```
+
+## ⚡ **Si el bot no responde**
+
+1. **Verifica permisos**: El bot debe tener acceso de escritura al repo
+2. **Revisa configuración**: Busca archivos `.github/bugbot.yml` o similar
+3. **Contacta admin**: Si el bot está habilitado pero no funciona
+
+¿En qué plataforma tienes tu repositorio (GitHub, GitLab, Bitbucket) y cuál es el nombre exacto del bot que tienes configurado? Así puedo darte instrucciones más específicas.
+
