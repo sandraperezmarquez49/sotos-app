@@ -1,0 +1,24 @@
+/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'swiper/swiper-bundle.css';
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Para evitar scroll horizontal no deseado */
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el body ocupe al menos el 100% del alto de la pantalla */
+  }
+  
+  app-root {
+    flex: 1; /* Permite que el contenedor principal del componente ocupe todo el espacio disponible */
+    display: flex;
+    flex-direction: column;
+  }

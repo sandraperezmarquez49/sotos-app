@@ -1,0 +1,118 @@
+<div class="min-h-[50vh] flex items-center justify-center bg-gradient-to-r from-[#3CAEC9] to-[#0052B7]">
+    <div class="text-center text-white px-4 lg:px-[120px] py-12">
+        <h1 class="text-[30px] md:text-[48px] font-bold mb-4">Contact Us</h1>
+        <p class="text-[14px] md:text-[20px]">Let’s Talk About Your Project</p>
+    </div>
+</div>
+<div class="px-4 lg:px-[120px] py-12 flex flex-col md:flex-row justify-between items-start space-y-8 md:space-y-0">
+    <!-- Información de contacto -->
+    <div class="md:w-1/2 space-y-8">
+        <h2 class="text-[30px] md:text-[48px] font-bold">Get in touch</h2>
+        <p class="text-[14px] md:text-[20px] text-gray-600">Our friendly team would love to hear from you.</p>
+
+        <!-- Email -->
+        <div class="flex items-start space-x-4">
+            <div class="bg-gray-100 p-3 rounded-full">
+                <img src="img/contact/Icon.png" alt="Verified">
+            </div>
+            <div>
+                <h4 class="font-bold text-[18px]">Email</h4>
+                <p class="text-[14px] text-gray-600">Our friendly team is here to help.</p>
+                <a href="mailto:hi&#64;untitledui.com" class="text-primary text-[14px]">hi&#64;untitledui.com</a>
+            </div>
+        </div>
+
+        <!-- Office -->
+        <div class="flex items-start space-x-4">
+            <div class="bg-gray-100 p-3 rounded-full">
+                <img src="img/contact/map-pin.png" alt="Verified">
+            </div>
+            <div>
+                <h4 class="font-bold text-[18px]">Office</h4>
+                <p class="text-[14px] text-gray-600">Come say hello at our office HQ.</p>
+                <p class="text-primary text-[14px]">100 Smith Street Collingwood VIC 3066 AU</p>
+            </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start space-x-4">
+            <div class="bg-gray-100 p-3 rounded-full">
+                <img src="img/contact/phone.png" alt="Verified">
+            </div>
+            <div>
+                <h4 class="font-bold text-[18px]">Phone</h4>
+                <p class="text-[14px] text-gray-600">Mon-Fri from 8am to 5pm.</p>
+                <a href="tel:+1555000000" class="text-primary text-[14px]">+1 (555) 000-0000</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario de contacto -->
+    
+      <div class="md:w-1/2 bg-gray-50 p-8 rounded-lg shadow-lg">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="flex flex-col md:flex-row md:space-x-4 mb-4">
+              <div class="w-full mb-4 md:mb-0">
+                <input type="text" formControlName="firstName" placeholder="First name" class="w-full p-2 border border-gray-300 rounded" />
+                <div *ngIf="contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched" class="text-red-500 text-[8px]">
+                  First name is required.
+                </div>
+              </div>
+              <div class="w-full">
+                <input type="text" formControlName="lastName" placeholder="Last name" class="w-full p-2 border border-gray-300 rounded" />
+                <div *ngIf="contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched" class="text-red-500 text-[8px]">
+                  Last name is required.
+                </div>
+              </div>
+            </div>
+          
+            <div class="mb-4">
+              <input type="email" formControlName="email" placeholder="you&#64;company.com" class="w-full p-2 border border-gray-300 rounded" />
+              <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="text-red-500 text-[8px]">
+                <span *ngIf="contactForm.get('email')?.errors?.['required']">Email is required.</span>
+                <span *ngIf="contactForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+              </div>
+            </div>
+          
+            <div class="mb-4">
+              <textarea formControlName="message" placeholder="Message" class="w-full p-2 border border-gray-300 rounded h-32"></textarea>
+              <div *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="text-red-500 text-[8px]">
+                Message is required.
+              </div>
+            </div>
+          
+            <div class="flex items-start mb-4">
+              <input type="checkbox" formControlName="acceptTerms" class="mr-2" />
+              <p class="text-[14px] text-gray-600">You agree to our friendly <a href="#" class="font-bold">privacy policy</a>.</p>
+              <div *ngIf="contactForm.get('acceptTerms')?.invalid && contactForm.get('acceptTerms')?.touched" class="text-red-500 text-[8px]">
+                You must accept the terms.
+              </div>
+            </div>
+          
+            <button type="submit" [disabled]="contactForm.invalid || isLoading" class="bg-primary text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-300">
+              {{ isLoading ? 'Sending...' : 'Send message' }}
+            </button>
+          
+            <div *ngIf="isSubmitted" class="mt-4 text-green-500 text-[10px]">
+              {{ successMessage }}
+            </div>
+          </form>
+                   
+    </div>
+</div>
+<div class="w-full">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106135.55751881114!2d-84.50253123866429!3d33.76748282958981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f5045d6993098d%3A0x66fede2f990b630b!2sAtlanta%2C%20Georgia%2C%20EE.%20UU.!5e0!3m2!1ses!2sco!4v1728495508452!5m2!1ses!2sco"
+        width="100%"
+        height="350"
+        style="border:0; display: block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+
+
+
+

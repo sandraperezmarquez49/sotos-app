@@ -1,0 +1,8 @@
+.map-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centrará el mapa */
+    overflow: hidden;
+    border-radius: 8px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra para un efecto de elevación */
+}

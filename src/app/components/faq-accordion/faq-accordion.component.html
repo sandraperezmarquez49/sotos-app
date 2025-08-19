@@ -1,0 +1,25 @@
+<div class="bg-sectionBg  px-4 lg:px-[120px] py-12">
+    <h2 class="text-[30px] md:text-[48px] font-bold text-center mb-8">Frequently Asked Questions</h2>
+    
+    <div *ngFor="let faq of faqs; let i = index" class="mb-4">
+      <!-- Contenedor del encabezado del acordeón -->
+      <div 
+        class="flex justify-between items-center p-4 cursor-pointer bg-white shadow-sm rounded-lg"
+        [ngClass]="{'bg-primary text-white': faq.open}" 
+        (click)="toggleAccordion(i)"
+      >
+        <span class="text-[20px] font-semibold">{{ faq.question }}</span>
+        <i *ngIf="!faq.open" class="fa-solid fa-chevron-right text-xl"></i>
+        <i *ngIf="faq.open" class="fa-solid fa-chevron-down text-xl"></i>
+      </div>
+  
+      <!-- Contenido del acordeón -->
+      <div 
+        *ngIf="faq.open" 
+        class="p-4 bg-primary text-white mt-2 rounded-lg"
+      >
+        <p class="text-[14px]">{{ faq.answer }}</p>
+      </div>
+    </div>
+  </div>
+  
